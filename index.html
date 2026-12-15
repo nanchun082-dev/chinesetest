@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國語期末考模擬考卷｜詞性・注音部首・閱讀理解各加10題</title>
+  <style>
+    :root {
+      --bg-cream: #faf7f0;
+      --card-white: #ffffff;
+      --note-yellow: #f9ecc3;
+      --note-border: #e6d396;
+      --mint-highlight: #d4edd9;
+      --mint-dark: #2e7d47;
+      --accent-orange: #e67e22;
+      --accent-blue: #3b6e9c;
+      --text-main: #2d2a26;
+      --text-muted: #6b645c;
+      --wrong-bg: #fde8e8;
+      --wrong-dark: #c0392b;
+      --shadow: 0 4px 14px rgba(45, 42, 38, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding-bottom: 72px;
+    }
+
+    header {
+      background: #fffdf9;
+      border-bottom: 2px solid #ece5d5;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .brand-badge {
+      background: var(--note-yellow);
+      border: 1.5px solid var(--note-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #6e5819;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .dashboard {
+      background: var(--card-white);
+      border: 1.5px solid #e6decb;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .dash-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      color: var(--mint-dark);
+      margin-left: 4px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1.5px solid #d5cab5;
+      background: #fff;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn:hover {
+      background: #f4efe4;
+    }
+
+    .btn.primary {
+      background: var(--mint-dark);
+      border-color: var(--mint-dark);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background: #236337;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #ece5d5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--mint-dark);
+      transition: width 0.3s ease;
+    }
+
+    .section-banner {
+      background: var(--note-yellow);
+      border: 1.5px solid var(--note-border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin: 24px 0 14px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: #4a3f30;
+    }
+
+    .q-card {
+      background: var(--card-white);
+      border: 1.5px solid #ebe3d3;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      background: var(--note-yellow);
+      border: 1px solid var(--note-border);
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .q-tag {
+      background: #f3efe6;
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    .q-pts {
+      margin-left: auto;
+      font-weight: 700;
+      color: var(--accent-blue);
+      font-size: 0.9rem;
+    }
+
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .passage-box {
+      background: #fffdf5;
+      border: 1.5px solid #e7dcb9;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1.5px solid #e2d9c8;
+      background: #fffdf9;
+      color: var(--text-main);
+      font-size: 0.97rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: #f4f8fc;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #eee7d7;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: var(--mint-highlight);
+      border-color: var(--mint-dark);
+      color: #164726;
+      font-weight: 700;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--mint-dark);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-dark);
+      color: #7a1c15;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--wrong-dark);
+      color: #fff;
+    }
+
+    .fill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .fill-input {
+      padding: 9px 12px;
+      border: 1.5px solid #d8ceb9;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      min-width: 180px;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .fill-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .exp-box {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: #f7f4ec;
+      border-left: 4px solid var(--mint-dark);
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .exp-box.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span>📝 國語期末考模擬考卷</span>
+        <span class="brand-badge">共 50 題・100 分制</span>
+      </div>
+      <div class="controls">
+        <button class="btn" id="btn-wrong-only" onclick="toggleWrongOnly()">🔍 只看答錯題目</button>
+        <button class="btn primary" onclick="resetExam()">🔄 全部重新作答</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="dashboard">
+      <div class="dash-top">
+        <div class="stats">
+          <div class="stat-item">作答進度：<span class="stat-num" id="stat-done">0</span> / <span id="stat-total">0</span></div>
+          <div class="stat-item">目前得分：<span class="stat-num" id="stat-score">0</span> / 100 分</div>
+          <div class="stat-item">答對題數：<span class="stat-num" id="stat-correct">0</span> 題</div>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <div id="exam-container"></div>
+  </main>
+
+  <script>
+    // 總分 100 分：
+    // 一、成語精選測驗 10 題（每題 2 分 = 20 分）
+    // 二、改錯別字挑戰 8 題（每題 2.5 分 = 20 分）
+    // 三之一、詞性辨析 11 題（原1 + 新增10，每題 2 分 = 22 分）
+    // 三之二、注音與部首 11 題（原1 + 新增10，每題 2 分 = 22 分）
+    // 三之三、閱讀理解測驗 10 題（每題 1.6 分 = 16 分）
+    // 合計 50 題，滿分 100 分
+    const examItems = [
+      // 一、成語精選測驗（10題，每題 2 分）—— 標題不含答案
+      {
+        section: "一、成語精選測驗（共 10 題，每題 2 分）",
+        type: "choice",
+        num: "成語 1",
+        tag: "情境選填",
+        pts: 2,
+        q: "「大家對班遊要去哪裡□□□□，一時之間很難決定。」空格中最適合填入哪一個成語？",
+        options: ["眾說紛紜", "和睦相處", "歸心似箭", "雪中送炭"],
+        ans: 0,
+        exp: "「眾說紛紜」形容大家各有各的說法、意見很多且不一致。"
+      },
+      {
+        section: "一、成語精選測驗（共 10 題，每題 2 分）",
+        type: "choice",
+        num: "成語 2",
+        tag: "情境選填",
+        pts: 2,
+        q: "「只要彼此學會傾聽與尊重，就能在班上□□□□。」空格中最適合填入哪一個成語？",
+        options: ["唱反調", "鬧彆扭", "和睦相處", "輕描淡寫"],
+        ans: 2,
+        exp: "「和睦相處」指彼此感情融洽、友善不爭吵對立。"
+      },
+      {
+        section: "一、成語精選測驗（共 10 題，每題 2 分）",
+        type: "choice",
+        num: "成語 3",
+        tag: "情境選填",
+        pts: 2,
+        q: "「這張親手畫的卡片雖然簡單，卻是□□□□的祝福。」空格中最適合填入哪一個成語？",
+        options: ["禮輕情意重", "心不在焉", "自相矛盾", "半途而廢"],
+        ans: 0,
+        exp: "「禮輕情意重」指禮物雖簡單或貴重程度不高，但心意與情誼深厚。"
+      },
+      {
+        section: "一、成語精選測驗（共 10 題，每題 2 分）",
+        type: "choice",
+        num: "成語 4",
+        tag: "情境選填",
+        pts: 2,
+        q: "「挑禮物時如果能□□□□，站在對方的角度設想，就能送出貼心的心意。」空格中最適合填入哪一個成語？",
+        options: ["眾說紛紜", "推己及人", "歸心似箭", "唱反調"],
+        ans: 1,
+        exp: "「推己及人」指把自己能體會的想法與心情推及他人，懂得設身處地。"
+      },
+      {
+        section: "一、成語精選測驗（共 10 題，每題 2 分）",
+        type: "choice",
+        num: "成語 5",
+        tag: "情境選填",
+        pts: 2,
+        q: "「在同學最需要幫助的時候伸出援手，就像□□□□一樣令人感動。」空格中最適合填入哪一個成語？",
+        options: ["雪中送炭", "千篇一律", "鬧彆扭", "心曠神怡"],
+        ans: 0,
+        exp: "「雪中送炭」比喻在別人最需要幫忙或處於困境時給予及時協助。"
+      },
+      {
+        section: "一、成語精選測驗（共 10 題，每題 2 分）",
+        type: "choice",
+        num: "成語 6",
+        tag: "情境選填",
+        pts: 2,
+        q: "「外婆親手準備的家鄉菜□□□□，讓全家人吃得既開心又溫暖。」空格中最適合填入哪一個成語？",
+        options: ["情深意重", "唱反調", "眾說紛紜", "微不足道"],
+        ans: 0,
+        exp: "「情深意重」形容感情深厚、心意真誠。"
+      },
+      {
+        section: "一、成語精選測驗（共 10 題，每題 2 分）",
+        type: "choice",
+        num: "成語 7",
+        tag: "情境選填",
+        pts: 2,
+        q: "「走進綠樹成蔭、微風徐徐的山林步道，令人感到□□□□。」空格中最適合填入哪一個成語？",
+        options: ["心曠神怡", "鬧彆扭", "自私自利", "半途而廢"],
+        ans: 0,
+        exp: "「心曠神怡」指心境開闊、精神愉快，適合描寫置身優美自然景致的感受。"
+      },
+      {
+        section: "一、成語精選測驗（共 10 題，每題 2 分）",
+        type: "choice",
+        num: "成語 8",
+        tag: "情境選填",
+        pts: 2,
+        q: "「他把這段辛苦準備的歷程□□□□地帶過，不喜歡刻意炫耀。」空格中最適合填入哪一個成語？",
+        options: ["輕描淡寫", "歸心似箭", "雪中送炭", "眾說紛紜"],
+        ans: 0,
+        exp: "「輕描淡寫」指用輕鬆、簡略的方式敘述，不刻意加重或渲染。"
+      },
+      {
+        section: "一、成語精選測驗（共 10 題，每題 2 分）",
+        type: "choice",
+        num: "成語 9",
+        tag: "寫作手法",
+        pts: 2,
+        q: "「在寂靜的山谷裡偶爾傳來幾聲鳥叫，正是□□□□的描寫。」空格中最適合填入哪一個成語？",
+        options: ["以動寫靜", "禮輕情意重", "和睦相處", "推己及人"],
+        ans: 0,
+        exp: "「以動寫靜」指藉由動態或聲響的描寫，反襯出環境的寧靜。"
+      },
+      {
+        section: "一、成語精選測驗（共 10 題，每題 2 分）",
+        type: "choice",
+        num: "成語 10",
+        tag: "情境選填",
+        pts: 2,
+        q: "「假期結束踏上返家的路時，大家□□□□，腳步格外輕快。」空格中最適合填入哪一個成語？",
+        options: ["歸心似箭", "唱反調", "鬧彆扭", "心不在焉"],
+        ans: 0,
+        exp: "「歸心似箭」形容想回家的心情像射出的箭一樣急切。"
+      },
+
+      // 二、改錯別字挑戰（8題，每題 2.5 分）—— 無紅色或底線提示
+      {
+        section: "二、改錯別字挑戰（共 8 題，每題 2.5 分）",
+        type: "fill",
+        num: "改錯 1",
+        tag: "找錯改字",
+        pts: 2.5,
+        q: "請找出句中的錯別字並輸入正確的字：「大家對這件事的看法眾說紛云。」",
+        accepted: ["紜"],
+        placeholder: "輸入正確的字",
+        exp: "句中「云」是錯別字，「眾說紛紜」的「紜」是絲字旁（ㄩㄣˊ）。"
+      },
+      {
+        section: "二、改錯別字挑戰（共 8 題，每題 2.5 分）",
+        type: "fill",
+        num: "改錯 2",
+        tag: "找錯改字",
+        pts: 2.5,
+        q: "請找出句中的錯別字並輸入正確的字：「妹妹因為買不到點心，在客廳鬧別扭。」",
+        accepted: ["彆"],
+        placeholder: "輸入正確的字",
+        exp: "句中「別」是錯別字，「鬧彆扭」的「彆」讀作 ㄅㄧㄝˋ。"
+      },
+      {
+        section: "二、改錯別字挑戰（共 8 題，每題 2.5 分）",
+        type: "fill",
+        num: "改錯 3",
+        tag: "找錯改字",
+        pts: 2.5,
+        q: "請找出句中的錯別字並輸入正確的字：「小組討論時不要故意常反調。」",
+        accepted: ["唱"],
+        placeholder: "輸入正確的字",
+        exp: "句中「常」是錯別字，「唱反調」應寫作「唱」。"
+      },
+      {
+        section: "二、改錯別字挑戰（共 8 題，每題 2.5 分）",
+        type: "fill",
+        num: "改錯 4",
+        tag: "找錯改字",
+        pts: 2.5,
+        q: "請找出句中的錯別字並輸入正確的字：「我們要學會推己極人，多替別人著想。」",
+        accepted: ["及"],
+        placeholder: "輸入正確的字",
+        exp: "句中「極」是錯別字，「推己及人」應寫作「及」。"
+      },
+      {
+        section: "二、改錯別字挑戰（共 8 題，每題 2.5 分）",
+        type: "fill",
+        num: "改錯 5",
+        tag: "找錯改字",
+        pts: 2.5,
+        q: "請找出句中的錯別字並輸入正確的字：「在急難時伸出援手，真是雪中送碳。」",
+        accepted: ["炭"],
+        placeholder: "輸入正確的字",
+        exp: "句中「碳」是錯別字，「雪中送炭」的「炭」是山字下火。"
+      },
+      {
+        section: "二、改錯別字挑戰（共 8 題，每題 2.5 分）",
+        type: "fill",
+        num: "改錯 6",
+        tag: "找錯改字",
+        pts: 2.5,
+        q: "請找出句中的錯別字並輸入正確的字：「這份禮物帶給大家溫緩的祝福。」",
+        accepted: ["暖"],
+        placeholder: "輸入正確的字",
+        exp: "句中「緩」是錯別字，「溫暖」的「暖」是日部（ㄋㄨㄢˇ）。"
+      },
+      {
+        section: "二、改錯別字挑戰（共 8 題，每題 2.5 分）",
+        type: "fill",
+        num: "改錯 7",
+        tag: "找錯改字",
+        pts: 2.5,
+        q: "請找出句中的錯別字並輸入正確的字：「他把這件往事輕描淡瀉地帶過去。」",
+        accepted: ["寫"],
+        placeholder: "輸入正確的字",
+        exp: "句中「瀉」是錯別字，「輕描淡寫」應寫作「寫」。"
+      },
+      {
+        section: "二、改錯別字挑戰（共 8 題，每題 2.5 分）",
+        type: "fill",
+        num: "改錯 8",
+        tag: "找錯改字",
+        pts: 2.5,
+        q: "請找出句中的錯別字並輸入正確的字：「他做事一向光明壘落，深獲大家信任。」",
+        accepted: ["磊"],
+        placeholder: "輸入正確的字",
+        exp: "句中「壘」是錯別字，「光明磊落」的「磊」由三個「石」組成。"
+      },
+
+      // 三之一、詞性辨析（11題，每題 2 分，共 22 分）
+      {
+        section: "三之一、詞性辨析與短語拆解（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "詞性 1",
+        tag: "疊字形容詞",
+        pts: 2,
+        q: "參考「熱熱的、濃濃稠稠的」的詞性拆解，下列哪一組詞語的詞性完全相同？",
+        options: [
+          "「香香的」與「甜甜的」（皆為形容詞／疊字）",
+          "「走著」與「看著」（皆為形容詞）",
+          "「香料澡」與「熱熱的」（皆為名詞）",
+          "「跑跑跳跳」與「很」"
+        ],
+        ans: 0,
+        exp: "「香香的、甜甜的、熱熱的」都是疊字形容詞；「走著、看著」是動詞加「著」，「香料澡」是名詞。"
+      },
+      {
+        section: "三之一、詞性辨析與短語拆解（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "詞性 2",
+        tag: "名詞辨識",
+        pts: 2,
+        q: "在「香料澡」的詞性拆解中，「香料澡」屬於哪一種詞性？",
+        options: ["名詞", "動詞", "感嘆詞", "連接詞"],
+        ans: 0,
+        exp: "「香料澡」指事物名稱，屬於名詞。"
+      },
+      {
+        section: "三之一、詞性辨析與短語拆解（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "詞性 3",
+        tag: "動詞辨識",
+        pts: 2,
+        q: "下列哪一組詞語屬於「動詞＋著」，不能當作形容詞疊字短語來替換？",
+        options: ["走著、看著", "圓圓的、大大的", "香香的、濃濃的", "紅紅的、甜甜的"],
+        ans: 0,
+        exp: "「走著、看著」是由動詞加上「著」構成，與形容詞疊字不同。"
+      },
+      {
+        section: "三之一、詞性辨析與短語拆解（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "詞性 4",
+        tag: "短語結構",
+        pts: 2,
+        q: "短語「圓圓的大大的披薩」中，「圓圓的、大大的」主要用來修飾哪一個名詞？",
+        options: ["披薩", "圓圓", "大大", "跳舞"],
+        ans: 0,
+        exp: "「圓圓的、大大的」是形容詞疊字，用來修飾後面的名詞「披薩」。"
+      },
+      {
+        section: "三之一、詞性辨析與短語拆解（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "詞性 5",
+        tag: "短語結構",
+        pts: 2,
+        q: "短語「紅紅的溼溼黏黏的白菜」中，哪一組詞語描寫的是白菜的觸感與質地？",
+        options: ["溼溼黏黏的", "紅紅的", "白菜", "跳舞"],
+        ans: 0,
+        exp: "「溼溼黏黏的」描寫觸感與質地，「紅紅的」描寫顏色，「白菜」是名詞。"
+      },
+      {
+        section: "三之一、詞性辨析與短語拆解（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "詞性 6",
+        tag: "詞性分類",
+        pts: 2,
+        q: "下列哪一個詞語是「名詞」？",
+        options: ["熱可可", "濃濃稠稠的", "香香的", "甜甜的"],
+        ans: 0,
+        exp: "「熱可可」是飲品名稱，屬於名詞；其餘三項皆為形容詞疊字。"
+      },
+      {
+        section: "三之一、詞性辨析與短語拆解（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "詞性 7",
+        tag: "詞性分類",
+        pts: 2,
+        q: "下列哪一個詞語是「動詞」？",
+        options: ["分享", "甜甜的", "圓圓的", "紅紅的"],
+        ans: 0,
+        exp: "「分享」表示動作行為，屬於動詞；其餘三項皆為形容詞。"
+      },
+      {
+        section: "三之一、詞性辨析與短語拆解（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "詞性 8",
+        tag: "形容詞疊字",
+        pts: 2,
+        q: "「濃濃稠稠的」屬於哪一種詞性與形式？",
+        options: ["形容詞（疊字）", "名詞", "感嘆詞", "介詞"],
+        ans: 0,
+        exp: "「濃濃稠稠的」是AABB式疊字形容詞，用來形容濃稠的狀態。"
+      },
+      {
+        section: "三之一、詞性辨析與短語拆解（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "詞性 9",
+        tag: "短語仿寫",
+        pts: 2,
+        q: "仿照「甜甜的香香濃濃的熱可可」，下列哪一個短語搭配最自然？",
+        options: [
+          "暖暖的香香甜甜的紅豆湯",
+          "走著看著的紅豆湯",
+          "分享傾聽的紅豆湯",
+          "因為所以的紅豆湯"
+        ],
+        ans: 0,
+        exp: "使用疊字形容詞修飾飲品名稱，最符合該短語的結構與風味描寫。"
+      },
+      {
+        section: "三之一、詞性辨析與短語拆解（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "詞性 10",
+        tag: "詞性辨析",
+        pts: 2,
+        q: "在句子「微風吹過靜謐的山林」中，「山林」的詞性是什麼？",
+        options: ["名詞", "形容詞", "動詞", "副詞"],
+        ans: 0,
+        exp: "「山林」表示處所與事物名稱，屬於名詞。"
+      },
+      {
+        section: "三之一、詞性辨析與短語拆解（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "詞性 11",
+        tag: "詞性辨析",
+        pts: 2,
+        q: "在句子「清澈的溪水緩緩流過」中，「清澈的」屬於哪一種詞性？",
+        options: ["形容詞", "名詞", "動詞", "量詞"],
+        ans: 0,
+        exp: "「清澈的」用來修飾溪水的狀態與特徵，屬於形容詞。"
+      },
+
+      // 三之二、注音與部首（11題，每題 2 分，共 22 分）
+      {
+        section: "三之二、字音與部首辨析（共 11 題，每題 2 分）",
+        type: "multi-fill",
+        num: "字音部首 1",
+        tag: "惜・澗",
+        pts: 2,
+        q: "請填入「惜」與「澗」的注音與部首：",
+        fields: [
+          { label: "「惜」注音：", placeholder: "ㄒㄧˊ", accepted: ["ㄒㄧˊ"] },
+          { label: "「惜」部首：", placeholder: "心", accepted: ["心", "心部"] },
+          { label: "「澗」注音：", placeholder: "ㄐㄧㄢˋ", accepted: ["ㄐㄧㄢˋ"] },
+          { label: "「澗」部首：", placeholder: "水", accepted: ["水", "水部"] }
+        ],
+        exp: "「惜」讀作 ㄒㄧˊ（心部）；「澗」讀作 ㄐㄧㄢˋ（水部）。"
+      },
+      {
+        section: "三之二、字音與部首辨析（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "字音部首 2",
+        tag: "鳴",
+        pts: 2,
+        q: "「鳥鳴」的「鳴」字，注音與部首是什麼？",
+        options: ["ㄇㄧㄥˊ，鳥部", "ㄇㄧㄥˇ，口部", "ㄇㄧㄥˋ，水部", "ㄇㄧㄥ，心部"],
+        ans: 0,
+        exp: "「鳴」讀作 ㄇㄧㄥˊ，屬於鳥部。"
+      },
+      {
+        section: "三之二、字音與部首辨析（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "字音部首 3",
+        tag: "贈",
+        pts: 2,
+        q: "「贈送」的「贈」字，注音與部首是什麼？",
+        options: ["ㄗㄥˋ，貝部", "ㄗㄥˇ，言部", "ㄗㄥ，手部", "ㄓㄥˋ，貝部"],
+        ans: 0,
+        exp: "「贈」讀作 ㄗㄥˋ，屬於貝部。"
+      },
+      {
+        section: "三之二、字音與部首辨析（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "字音部首 4",
+        tag: "猿",
+        pts: 2,
+        q: "「猿聲」的「猿」字，注音與部首是什麼？",
+        options: ["ㄩㄢˊ，犬部", "ㄩㄢˇ，手部", "ㄩㄢ，鳥部", "ㄩㄢˋ，心部"],
+        ans: 0,
+        exp: "「猿」讀作 ㄩㄢˊ，屬於犬部（反犬旁）。"
+      },
+      {
+        section: "三之二、字音與部首辨析（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "字音部首 5",
+        tag: "舟",
+        pts: 2,
+        q: "「輕舟」的「舟」字，注音與部首是什麼？",
+        options: ["ㄓㄡ，舟部", "ㄓㄡˊ，水部", "ㄗㄡ，木部", "ㄓㄡˇ，口部"],
+        ans: 0,
+        exp: "「舟」讀作 ㄓㄡ，本身即為舟部。"
+      },
+      {
+        section: "三之二、字音與部首辨析（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "字音部首 6",
+        tag: "抒",
+        pts: 2,
+        q: "「抒發」的「抒」字，注音與部首是什麼？",
+        options: ["ㄕㄨ，手部", "ㄕㄨˇ，心部", "ㄕㄨˋ，言部", "ㄩˊ，手部"],
+        ans: 0,
+        exp: "「抒」讀作 ㄕㄨ，屬於手部（提手旁）。"
+      },
+      {
+        section: "三之二、字音與部首辨析（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "字音部首 7",
+        tag: "部首歸類",
+        pts: 2,
+        q: "下列哪一個字與「惜」同屬「心部」？",
+        options: ["「情」", "「澗」", "「鳴」", "「舟」"],
+        ans: 0,
+        exp: "「情」是心部（豎心旁）；「澗」是水部，「鳴」是鳥部，「舟」是舟部。"
+      },
+      {
+        section: "三之二、字音與部首辨析（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "字音部首 8",
+        tag: "部首歸類",
+        pts: 2,
+        q: "下列哪一個字與「澗」同屬「水部」？",
+        options: ["「溪」", "「猿」", "「贈」", "「抒」"],
+        ans: 0,
+        exp: "「溪」是水部（三點水）；「猿」是犬部，「贈」是貝部，「抒」是手部。"
+      },
+      {
+        section: "三之二、字音與部首辨析（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "字音部首 9",
+        tag: "字音辨析",
+        pts: 2,
+        q: "下列哪一組字的注音完全相同？",
+        options: ["「抒」發 ／ 「書」寫（皆為 ㄕㄨ）", "「惜」別 ／ 「習」作", "「澗」水 ／ 「見」面", "「贈」送 ／ 「增」加"],
+        ans: 0,
+        exp: "「抒」與「書」都讀作 ㄕㄨ；「惜」ㄒㄧˊ、「習」ㄒㄧˊ聲調相同但字音不同（皆第一聲？不，「惜」ㄒㄧˊ二聲，「習」ㄒㄧˊ二聲，實則「抒」ㄕㄨ第一聲、「書」ㄕㄨ第一聲完全相同）。"
+      },
+      {
+        section: "三之二、字音與部首辨析（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "字音部首 10",
+        tag: "部首辨識",
+        pts: 2,
+        q: "「濃」字屬於哪一個部首？",
+        options: ["水部", "火部", "心部", "言部"],
+        ans: 0,
+        exp: "「濃」字左邊是三點水，屬於水部。"
+      },
+      {
+        section: "三之二、字音與部首辨析（共 11 題，每題 2 分）",
+        type: "choice",
+        num: "字音部首 11",
+        tag: "部首辨識",
+        pts: 2,
+        q: "「禮」字屬於哪一個部首？",
+        options: ["示部", "貝部", "心部", "木部"],
+        ans: 0,
+        exp: "「禮」字左邊是示部，與祭祀、禮儀有關。"
+      },
+
+      // 三之三、閱讀理解測驗（10題，每題 1.6 分，共 16 分）
+      {
+        section: "三之三、閱讀理解測驗（共 10 題，每題 1.6 分）",
+        type: "choice",
+        num: "閱讀 1",
+        tag: "山林散步短文",
+        pts: 1.6,
+        passage: "週末午後，小宇和妹妹跟著爸爸到山間步道散步。山林間微風輕拂，樹葉沙沙作響，偶爾傳來幾聲清脆的鳥鳴，讓原本有些煩躁的心情漸漸平靜下來。走到涼亭時，爸爸拿出親手烤的餅乾與熱茶分給大家，雖然只是簡單的家常點心，卻讓一家人聊得格外開心。",
+        q: "小宇原本的心情是什麼？後來有了什麼轉變？",
+        options: [
+          "原本很開心，後來變生氣",
+          "原本有些煩躁，後來漸漸平靜下來",
+          "原本很困倦，後來變緊張",
+          "原本很害怕，後來變冷漠"
+        ],
+        ans: 1,
+        exp: "依據短文敘述，小宇原本「有些煩躁」，在山林散步中「漸漸平靜下來」。"
+      },
+      {
+        section: "三之三、閱讀理解測驗（共 10 題，每題 1.6 分）",
+        type: "choice",
+        num: "閱讀 2",
+        tag: "山林散步短文",
+        pts: 1.6,
+        passage: "週末午後，小宇和妹妹跟著爸爸到山間步道散步。山林間微風輕拂，樹葉沙沙作響，偶爾傳來幾聲清脆的鳥鳴，讓原本有些煩躁的心情漸漸平靜下來。走到涼亭時，爸爸拿出親手烤的餅乾與熱茶分給大家，雖然只是簡單的家常點心，卻讓一家人聊得格外開心。",
+        q: "爸爸準備的簡單家常點心，最貼近哪一個成語所表達的心意？",
+        options: ["禮輕情意重", "唱反調", "眾說紛紜", "自相矛盾"],
+        ans: 0,
+        exp: "簡單的家常點心卻帶來家人的開心交流，正符合「禮輕情意重」的心意。"
+      },
+      {
+        section: "三之三、閱讀理解測驗（共 10 題，每題 1.6 分）",
+        type: "choice",
+        num: "閱讀 3",
+        tag: "山林散步短文",
+        pts: 1.6,
+        passage: "週末午後，小宇和妹妹跟著爸爸到山間步道散步。山林間微風輕拂，樹葉沙沙作響，偶爾傳來幾聲清脆的鳥鳴，讓原本有些煩躁的心情漸漸平靜下來。走到涼亭時，爸爸拿出親手烤的餅乾與熱茶分給大家，雖然只是簡單的家常點心，卻讓一家人聊得格外開心。",
+        q: "文中「樹葉沙沙作響，偶爾傳來幾聲清脆的鳥鳴」最能呼應哪一種寫作技巧？",
+        options: ["以動寫靜", "誇張鋪陳", "借代修辭", "倒敘法"],
+        ans: 0,
+        exp: "以微風樹葉聲與鳥鳴襯托山林的靜謐，屬於「以動寫靜」。"
+      },
+      {
+        section: "三之三、閱讀理解測驗（共 10 題，每題 1.6 分）",
+        type: "choice",
+        num: "閱讀 4",
+        tag: "家鄉味短文",
+        pts: 1.6,
+        passage: "每逢假日，阿嬤總會端出熱騰騰的碗粿與鹹香的湯品。米漿蒸熟後散發淡淡米香，淋上醬油膏與油蔥酥，味道濃郁卻不膩口。吃著家鄉味，總讓人想起家人圍坐餐桌聊天的溫暖時光。",
+        q: "這段短文主要描寫什麼？",
+        options: [
+          "家鄉美食的風味與家人相聚的溫暖回憶",
+          "外國旅遊的交通路線",
+          "科學實驗的觀察紀錄",
+          "運動比賽的規則說明"
+        ],
+        ans: 0,
+        exp: "短文透過家鄉美食的味道描寫，帶出與家人相聚的溫暖情感。"
+      },
+      {
+        section: "三之三、閱讀理解測驗（共 10 題，每題 1.6 分）",
+        type: "choice",
+        num: "閱讀 5",
+        tag: "家鄉味短文",
+        pts: 1.6,
+        passage: "每逢假日，阿嬤總會端出熱騰騰的碗粿與鹹香的湯品。米漿蒸熟後散發淡淡米香，淋上醬油膏與油蔥酥，味道濃郁卻不膩口。吃著家鄉味，總讓人想起家人圍坐餐桌聊天的溫暖時光。",
+        q: "從短文中可以知道，家鄉味對作者而言具有什麼意義？",
+        options: [
+          "連結著家人情感與美好回憶",
+          "只是為了填飽肚子沒有其他意義",
+          "味道太重讓人不想再吃",
+          "只有在考試時才會想到"
+        ],
+        ans: 0,
+        exp: "家鄉味勾起家人圍坐聊天的時光，承載著情感與記憶。"
+      },
+      {
+        section: "三之三、閱讀理解測驗（共 10 題，每題 1.6 分）",
+        type: "choice",
+        num: "閱讀 6",
+        tag: "小組合作短文",
+        pts: 1.6,
+        passage: "班級討論校外教學地點時，有人想去海邊，有人想去山林，一時眾說紛紜。後來大家決定先聽聽彼此的想法，並列出優缺點比較。因為互相尊重、不故意唱反調，最後順利選出大家都滿意的方案。",
+        q: "一開始班級討論時遇到什麼情況？",
+        options: [
+          "大家意見很多，一時眾說紛紜",
+          "全班都完全沒有想法",
+          "大家立刻吵架散會",
+          "老師直接替大家決定"
+        ],
+        ans: 0,
+        exp: "文中提到「一時眾說紛紜」，代表大家提出不同想法。"
+      },
+      {
+        section: "三之三、閱讀理解測驗（共 10 題，每題 1.6 分）",
+        type: "choice",
+        num: "閱讀 7",
+        tag: "小組合作短文",
+        pts: 1.6,
+        passage: "班級討論校外教學地點時，有人想去海邊，有人想去山林，一時眾說紛紜。後來大家決定先聽聽彼此的想法，並列出優缺點比較。因為互相尊重、不故意唱反調，最後順利選出大家都滿意的方案。",
+        q: "這個班級最後能順利達成共識，關鍵原因不包括下列哪一項？",
+        options: [
+          "互相尊重與傾聽想法",
+          "列出優缺點理性比較",
+          "不故意唱反調",
+          "強迫少數人接受不合理的安排"
+        ],
+        ans: 3,
+        exp: "班級能順利達成共識是因為尊重傾聽、理性比較與不唱反調，而非強迫少數人。"
+      },
+      {
+        section: "三之三、閱讀理解測驗（共 10 題，每題 1.6 分）",
+        type: "choice",
+        num: "閱讀 8",
+        tag: "分享心意短文",
+        pts: 1.6,
+        passage: "小美知道好朋友最近感冒生病，便親手寫了一張祝福卡片，並附上一杯溫熱的蜂蜜檸檬水。好朋友收到後非常感動，說這份小小的關懷就像冬日裡的暖陽，讓人感到無比貼心。",
+        q: "好朋友收到卡片與蜂蜜檸檬水後有什麼感受？",
+        options: [
+          "非常感動，覺得貼心溫暖",
+          "覺得太貴重不敢收下",
+          "生氣地把卡片丟在一旁",
+          "覺得沒有用處"
+        ],
+        ans: 0,
+        exp: "短文寫到「好朋友收到後非常感動……讓人感到無比貼心」。"
+      },
+      {
+        section: "三之三、閱讀理解測驗（共 10 題，每題 1.6 分）",
+        type: "choice",
+        num: "閱讀 9",
+        tag: "分享心意短文",
+        pts: 1.6,
+        passage: "小美知道好朋友最近感冒生病，便親手寫了一張祝福卡片，並附上一杯溫熱的蜂蜜檸檬水。好朋友收到後非常感動，說這份小小的關懷就像冬日裡的暖陽，讓人感到無比貼心。",
+        q: "小美的做法最能體現哪一種態度？",
+        options: [
+          "推己及人、用心關懷他人",
+          "斤斤計較、只顧自己",
+          "輕描淡寫、毫不在乎",
+          "鬧彆扭、不願幫忙"
+        ],
+        ans: 0,
+        exp: "小美能設身處地關懷生病的朋友，體現了推己及人與助人之心。"
+      },
+      {
+        section: "三之三、閱讀理解測驗（共 10 題，每題 1.6 分）",
+        type: "choice",
+        num: "閱讀 10",
+        tag: "分享心意短文",
+        pts: 1.6,
+        passage: "小美知道好朋友最近感冒生病，便親手寫了一張祝福卡片，並附上一杯溫熱的蜂蜜檸檬水。好朋友收到後非常感動，說這份小小的關懷就像冬日裡的暖陽，讓人感到無比貼心。",
+        q: "這篇短文傳達的核心訊息與下列哪一句話最相近？",
+        options: [
+          "小小的關懷與心意，能帶來大大的溫暖",
+          "禮物一定要越貴才越有價值",
+          "生病時不需要別人的問候",
+          "只要寫字不用表達心意"
+        ],
+        ans: 0,
+        exp: "小小的關懷帶來溫暖的感動，呼應了心意與善行的價值。"
+      }
+    ];
+
+    let state = examItems.map(() => ({ answered: false, earned: 0, data: null }));
+    let wrongOnly = false;
+
+    function isWrong(idx) {
+      const item = examItems[idx];
+      const st = state[idx];
+      if (!st.answered) return false;
+      return st.earned < item.pts;
+    }
+
+    function renderExam() {
+      const container = document.getElementById("exam-container");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      let currentSection = "";
+      let visibleCount = 0;
+
+      examItems.forEach((item, idx) => {
+        if (wrongOnly && !isWrong(idx)) return;
+        visibleCount++;
+
+        if (item.section !== currentSection) {
+          currentSection = item.section;
+          const banner = document.createElement("div");
+          banner.className = "section-banner";
+          banner.textContent = currentSection;
+          container.appendChild(banner);
+        }
+
+        const st = state[idx];
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const ptsLabel = Number.isInteger(item.pts) ? `${item.pts} 分` : `${item.pts} 分`;
+
+        let bodyHtml = `
+          <div class="q-head">
+            <span class="q-num">${item.num}</span>
+            <span class="q-tag">${item.tag}</span>
+            <span class="q-pts">${ptsLabel}</span>
+          </div>
+          ${item.passage ? `<div class="passage-box">${item.passage}</div>` : ""}
+          <div class="q-text">${item.q}</div>
+        `;
+
+        if (item.type === "choice") {
+          bodyHtml += `<div class="options">`;
+          item.options.forEach((opt, oIdx) => {
+            let cls = "opt-btn";
+            let dis = "";
+            if (st.answered) {
+              dis = "disabled";
+              if (oIdx === item.ans) cls += " correct";
+              else if (oIdx === st.data) cls += " wrong";
+            }
+            bodyHtml += `
+              <button class="${cls}" ${dis} onclick="chooseOption(${idx}, ${oIdx})">
+                <span class="opt-letter">${letters[oIdx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          });
+          bodyHtml += `</div>`;
+        } else if (item.type === "fill") {
+          const val = st.data || "";
+          bodyHtml += `
+            <div class="fill-row">
+              <input type="text" class="fill-input" id="fill-${idx}" value="${escapeAttr(val)}" placeholder="${item.placeholder || "請輸入答案"}" ${st.answered ? "disabled" : ""} />
+              <button class="btn primary" onclick="gradeFill(${idx})" ${st.answered ? "disabled" : ""}>送出作答</button>
+            </div>
+          `;
+        } else if (item.type === "multi-fill") {
+          const vals = st.data || item.fields.map(() => "");
+          bodyHtml += `<div class="options">`;
+          item.fields.forEach((f, fIdx) => {
+            bodyHtml += `
+              <div class="fill-row">
+                <span style="font-weight:700; min-width:110px;">${f.label}</span>
+                <input type="text" class="fill-input" id="mfill-${idx}-${fIdx}" value="${escapeAttr(vals[fIdx] || "")}" placeholder="${f.placeholder}" ${st.answered ? "disabled" : ""} />
+              </div>
+            `;
+          });
+          bodyHtml += `<div><button class="btn primary" onclick="gradeMultiFill(${idx})" ${st.answered ? "disabled" : ""}>送出作答</button></div></div>`;
+        }
+
+        let fbPrefix = "";
+        if (st.answered) {
+          if (st.earned === item.pts) {
+            fbPrefix = `✅ <strong>答對了（+${item.pts} 分）！</strong>`;
+          } else if (st.earned > 0) {
+            fbPrefix = `✨ <strong>部分答對（+${st.earned} 分）！</strong>`;
+          } else {
+            fbPrefix = `💡 <strong>再接再厲（0 分）！</strong>`;
+          }
+        }
+
+        bodyHtml += `
+          <div class="exp-box ${st.answered ? "show" : ""}">
+            ${fbPrefix}${item.exp}
+          </div>
+        `;
+
+        card.innerHTML = bodyHtml;
+        container.appendChild(card);
+      });
+
+      if (visibleCount === 0 && wrongOnly) {
+        container.innerHTML = `<div class="q-card" style="text-align:center;">🎉 目前沒有答錯的題目喔！繼續保持！</div>`;
+      }
+
+      updateDashboard();
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function chooseOption(idx, oIdx) {
+      if (state[idx].answered) return;
+      const item = examItems[idx];
+      state[idx] = {
+        answered: true,
+        earned: oIdx === item.ans ? item.pts : 0,
+        data: oIdx
+      };
+      renderExam();
+    }
+
+    function gradeFill(idx) {
+      const input = document.getElementById(`fill-${idx}`);
+      const val = input.value.trim();
+      const item = examItems[idx];
+      const ok = item.accepted.includes(val);
+      state[idx] = {
+        answered: true,
+        earned: ok ? item.pts : 0,
+        data: val
+      };
+      renderExam();
+    }
+
+    function gradeMultiFill(idx) {
+      const item = examItems[idx];
+      const vals = item.fields.map((_, fIdx) => document.getElementById(`mfill-${idx}-${fIdx}`).value.trim());
+      let correctCount = 0;
+      item.fields.forEach((f, fIdx) => {
+        if (f.accepted.includes(vals[fIdx])) correctCount++;
+      });
+      const ratio = correctCount / item.fields.length;
+      const earned = Math.round(item.pts * ratio * 10) / 10;
+      state[idx] = {
+        answered: true,
+        earned,
+        data: vals
+      };
+      renderExam();
+    }
+
+    function updateDashboard() {
+      const total = examItems.length;
+      const done = state.filter(s => s.answered).length;
+      const rawScore = state.reduce((sum, s) => sum + s.earned, 0);
+      const score = Math.round(rawScore * 10) / 10;
+      const correctCount = state.filter((s, i) => s.answered && s.earned === examItems[i].pts).length;
+
+      document.getElementById("stat-done").textContent = done;
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-score").textContent = score;
+      document.getElementById("stat-correct").textContent = correctCount;
+      document.getElementById("progress-bar").style.width = `${(done / total) * 100}%`;
+    }
+
+    function toggleWrongOnly() {
+      wrongOnly = !wrongOnly;
+      const btn = document.getElementById("btn-wrong-only");
+      btn.textContent = wrongOnly ? "📋 顯示全部 50 題" : "🔍 只看答錯題目";
+      btn.style.background = wrongOnly ? "#f9ecc3" : "#fff";
+      renderExam();
+    }
+
+    function resetExam() {
+      state = examItems.map(() => ({ answered: false, earned: 0, data: null }));
+      wrongOnly = false;
+      const btn = document.getElementById("btn-wrong-only");
+      btn.textContent = "🔍 只看答錯題目";
+      btn.style.background = "#fff";
+      renderExam();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderExam();
+  </script>
+</body>
+</html>
